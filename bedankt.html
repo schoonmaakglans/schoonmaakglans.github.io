@@ -2,35 +2,35 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://media.s-bol.com blob:; connect-src 'self' https://media.s-bol.com https://cloud.umami.is https://api-gateway.umami.dev; form-action https://*.sibforms.com https://*.brevo.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7298b3fb-3ebd-4e56-8a5d-1509871de5f3" data-domains="schoonmaakglans.github.io"></script>
 <title>Bedankt · Glans</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bedankt voor je aanmelding bij Glans.">
+<meta name="theme-color" content="#F3F1EE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pages.css">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="7298b3fb-3ebd-4e56-8a5d-1509871de5f3" data-domains="schoonmaakglans.github.io"></script>
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host||!window.umami)return;umami.track("uitgaande klik",{naar:a.host,pagina:location.pathname})},true);</script>
-</head>
+<link rel="stylesheet" href="glans.css">
+<link rel="stylesheet" href="paginas.css">
+<meta name="robots" content="noindex"></head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.2 2.8 8 9 10.5-6.2 2.5-8.4 5.3-9 10.5-.6-5.2-2.8-8-9-10.5 6.2-2.5 8.4-5.3 9-10.5Z" fill="#0e9a95"/></svg>glans</a><nav aria-label="Menu"><a href="index.html">Home</a><a href="over.html"><span class="l">Over & contact</span><span class="s">Contact</span></a><a href="index.html#gratis"><span class="l">Gratis spiekbrief</span><span class="s">Spiekbrief</span></a><a href="privacy.html">Privacy</a></nav></div></header>
-<main><div class="wrap"><article class="card">
-
-<h1 id="titel">Bedankt!</h1>
-<div class="mascots" aria-hidden="true"><img src="media/mascot/bacterie.webp" alt=""><img src="media/mascot/stofmonster.webp" alt=""><img src="media/mascot/vlekmonster.webp" alt=""></div>
-<p class="lead" id="tekst">We hebben het ontvangen.</p>
-<p id="actie"><a class="btn" href="spiekbrief-bd8de9eb.html">Bekijk je gratis spiekbrief <span class="arrow">→</span></a></p>
-<p><a href="index.html">← Terug naar Glans</a></p>
-<script>
-  if (new URLSearchParams(location.search).get("van") === "contact") {
-    document.getElementById("tekst").textContent = "We hebben je bericht ontvangen en reageren meestal binnen een paar dagen.";
-    document.getElementById("actie").hidden = true;
-  } else {
-    document.getElementById("tekst").textContent = "Je staat op de lijst. Hier is je gratis spiekbrief:";
-  }
-</script>
-
-</article></div></main>
-<footer><div class="wrap"><span>© 2026 Glans</span><a href="over.html">Over &amp; contact</a><a href="privacy.html">Privacy, cookies &amp; disclaimer</a><a href="index.html#gratis">Gratis spiekbrief</a><span>De knoppen naar bol zijn affiliate-links.</span></div></footer>
+<header class="nav"><a class="logo" href="index.html" aria-label="Glans, naar home">glans<i></i></a>
+  <nav aria-label="Hoofdmenu"><a href="keuken.html">Keuken</a><a href="badkamer.html">Badkamer</a><a href="woonkamer.html">Woonkamer</a><a href="vloeren.html">Vloeren</a><a href="tips/index.html">Tips</a><a href="over.html">Over</a></nav>
+  <a class="btn donker" href="schema.html">Gratis schema</a>
+  <button class="menu-knop" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></header>
+<div class="laken"><a href="keuken.html">Keuken</a><a href="badkamer.html">Badkamer</a><a href="woonkamer.html">Woonkamer</a><a href="vloeren.html">Vloeren</a><a href="tips/index.html">Tips</a><a href="over.html">Over</a><a class="btn geel" href="schema.html">Gratis schema</a></div>
+<main class="w tekstpagina"><header><h1 class="d2">Bedankt.</h1></header><div class="bedankt" data-contact="We hebben je bericht ontvangen en reageren meestal binnen een paar dagen.">
+<p class="lead">Je staat op de lijst. Je schema komt ook in je mail. Niet binnen? Kijk even in je spam.</p>
+<p class="bedankt-knop"><a class="btn geel" href="spiekbrief-bd8de9eb.html">Open je schema en 15 trucs</a></p>
+<ol class="week"><li><span class="dag">Ma</span><b>Keuken</b><span>Kookplaat en aanrecht</span><em>10 min</em></li><li><span class="dag">Di</span><b>Badkamer</b><span>Douchewand en kraan</span><em>10 min</em></li><li><span class="dag">Wo</span><b>Woonkamer</b><span>Stof en bank</span><em>10 min</em></li><li><span class="dag">Do</span><b>Vloeren</b><span>Zuigen, randen eerst</span><em>10 min</em></li><li><span class="dag">Vr</span><b>Ramen</b><span>Of één spiegel</span><em>10 min</em></li></ol>
+<a class="link" href="tips/index.html">Of bekijk de tips per kamer</a></div></main>
+<footer class="voet"><div class="w"><div><a class="logo" href="index.html">glans<i></i></a></div>
+  <div><h3>Kamers</h3><ul><li><a href="keuken.html">Keuken</a></li><li><a href="badkamer.html">Badkamer</a></li><li><a href="woonkamer.html">Woonkamer</a></li><li><a href="vloeren.html">Vloeren</a></li></ul></div>
+  <div><h3>Glans</h3><ul><li><a href="tips/index.html">Alle tips</a></li><li><a href="schema.html">Gratis schema</a></li><li><a href="over.html">Over Glans</a></li><li><a href="over.html#geld">Zo verdienen we geld</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h3>Volg ons</h3><ul><li><a href="https://www.instagram.com/schoonmaakglans/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://nl.pinterest.com/schoonmaakglans/" rel="noopener" target="_blank">Pinterest</a></li><li><a href="https://www.tiktok.com/@glans.schoonmaak" rel="noopener" target="_blank">TikTok</a></li></ul></div>
+  <p>© 2026 Glans · Nederland &amp; België · Knoppen naar bol zijn affiliate-links: jij betaalt niets extra. &nbsp;<a href="privacy.html">Privacy</a> · <a href="privacy.html#cookies">Cookies</a> · <a href="privacy.html#disclaimer">Disclaimer</a> · <a href="fotos.html">Foto's</a></p></div></footer>
+<script src="glans.js" defer></script>
 </body>
 </html>

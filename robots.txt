@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /bedankt.html
+Disallow: /spiekbrief-bd8de9eb.html
+Disallow: /product.html
 
 Sitemap: https://schoonmaakglans.github.io/sitemap.xml

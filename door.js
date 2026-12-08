@@ -1,0 +1,1 @@
+(function(){var p=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-z0-9-]/g,'');var ok=["karcher","goscrub","motionflow","robot","dyson"];location.replace(ok.indexOf(p)>-1?'product/'+p+'.html':p==='raamwisser'?'tips/ramen-streeploos.html':'index.html');})();
