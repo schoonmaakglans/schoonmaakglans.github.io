@@ -2,5 +2,6 @@ User-agent: *
 Disallow: /bedankt.html
 Disallow: /spiekbrief-bd8de9eb.html
 Disallow: /product.html
+Disallow: /wat-mag-waarop-3f9a.pdf
 
 Sitemap: https://schoonmaakglans.github.io/sitemap.xml
