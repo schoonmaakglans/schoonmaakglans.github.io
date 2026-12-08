@@ -15,7 +15,7 @@ if(nav){const z=()=>nav.classList.toggle('vast',scrollY>40);addEventListener('sc
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach((el,i)=>{if(shot)el.classList.add('in');else io.observe(el);});
 
-// inschrijven: zonder vinkje -> Brevo-formulier 'alleen schema', met vinkje -> schema + tips. Daarna naar de bedankpagina.
+// inschrijven: zonder vinkje -> Brevo-formulier 'alleen gids', met vinkje -> gids + tips. Daarna naar de bedankpagina.
 // Buiten de echte site (voorbeeld) tonen we alleen de bevestiging en sturen we niets.
 $$('form.inschrijf-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.email_address_check&&f.email_address_check.value)return;
   if(!location.hostname.endsWith('github.io')){f.classList.add('klaar');return;}
