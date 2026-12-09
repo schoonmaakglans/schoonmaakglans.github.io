@@ -542,3 +542,18 @@
 .makkelijk .pf{position:relative;overflow:hidden;min-height:220px}
 .makkelijk .pf img{position:absolute;inset:0;object-position:50% 20%}
 @media (max-width:900px){.makkelijk .pf{height:240px}}
+
+/* hero: wisser die de beslagen spiegel schoonveegt */
+.hero canvas{transition:opacity .8s ease;cursor:auto;touch-action:auto}
+.wisser{position:absolute;z-index:3;left:0;top:-6%;height:112%;width:18px;border-radius:9px;background:linear-gradient(90deg,#1E1C1B,#4a4644 55%,#1E1C1B);box-shadow:6px 0 18px rgba(0,0,0,.18),-2px 0 0 rgba(255,255,255,.5);opacity:0;transition:opacity .3s;pointer-events:none}
+.wisser::after{content:"";position:absolute;left:-10px;top:46%;width:38px;height:120px;border-radius:12px;background:var(--orange)}
+.wisser.aan{opacity:1}
+.tip span{display:inline-block}
+.tip.klaar i{background:var(--orange)}
+.hero__in{z-index:4}
+.hero .tip{animation-delay:.35s}
+
+.hero h1{margin-bottom:18px}
+.hero__sub{font:500 clamp(16px,1.4vw,19px)/1.45 var(--f);max-width:30ch;margin:0 0 28px;color:var(--ink)}
+.band h2{margin-bottom:18px}
+.band__uit{font:400 17px/1.55 var(--f);max-width:44ch;margin:0 0 30px;color:var(--ink)}
