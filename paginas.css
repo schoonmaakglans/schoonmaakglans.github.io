@@ -328,14 +328,14 @@
 .ph h1,.ph-in>p,.ph-koop,.ph-ster{text-shadow:0 2px 24px color-mix(in srgb,var(--phbg,#060606) 70%,transparent)}
 .ph-in>p{color:rgba(255,255,255,.92);font-weight:500}
 .ph-ster{font-size:15px;color:rgba(255,255,255,.85)}
-.ph-ster::first-letter{color:var(--yellow)}
+.ph-ster .st{color:var(--yellow)}
 .ph-koop b{font-size:34px}
 .ph.licht{background:var(--phbg);color:var(--ink)}
 .ph.licht::after{background:linear-gradient(90deg,var(--phbg) 0,color-mix(in srgb,var(--phbg) 70%,transparent) 36%,transparent 60%)}
 .ph.licht h1,.ph.licht .ph-in>p,.ph.licht .ph-koop,.ph.licht .ph-ster{text-shadow:0 1px 18px color-mix(in srgb,var(--phbg) 90%,transparent)}
 .ph.licht .ph-in>p{color:var(--ink);opacity:.8}
 .ph.licht .ph-ster{color:var(--ink)}
-.ph.licht .ph-ster::first-letter{color:var(--orange)}
+.ph.licht .ph-ster .st{color:var(--orange)}
 .ph.licht .ph-hint{color:var(--ink)}
 @media (max-width:640px){
   .ph-scroll{height:220vh}
