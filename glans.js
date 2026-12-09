@@ -58,8 +58,11 @@ if(hero){const cv=$('canvas',hero),cx=cv.getContext('2d'),img=$('.scherp',hero),
   const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
   hero.addEventListener('pointermove',e=>{const p=pos(e);veg.style.transform=`translate(${p.x}px,${p.y}px)`;if(!klaar)return;
     if(e.target.closest('a,button'))return laatst=null;veeg(laatst||p,p,e.pointerType==='touch'?60:58);laatst=p;if(++geveegd>25)tip.classList.add('weg');});
-  hero.addEventListener('pointerleave',()=>laatst=null);hero.addEventListener('pointerup',()=>laatst=null);
-  function intro(){const pad=[],w=W,h=H,m=w<900;for(let t=0;t<=1;t+=.02){pad.push(m?{x:w*(.12+.76*t),y:h*(.34+.05*Math.sin(t*6.3))}:{x:w*(.5+.42*t),y:h*(.28+.2*Math.sin(t*Math.PI*1.6)+.1*t)});}
+  hero.addEventListener('pointerleave',()=>laatst=null);
+  let tl=null;hero.addEventListener('touchstart',e=>{const t=e.touches[0];tl=pos(t);},{passive:true});
+  hero.addEventListener('touchmove',e=>{if(!klaar)return;const t=e.touches[0],p=pos(t);if(tl)veeg(tl,p,64);tl=p;if(++geveegd>25)tip.classList.add('weg');},{passive:true});
+  hero.addEventListener('touchend',()=>tl=null,{passive:true});hero.addEventListener('pointerup',()=>laatst=null);
+  function intro(){const pad=[],w=W,h=H,m=w<900;for(let t=0;t<=1;t+=.02){pad.push(m?{x:w*(.5+.5*Math.sin(t*Math.PI*3.2-1.4)),y:h*(.12+.72*t)}:{x:w*(.5+.42*t),y:h*(.28+.2*Math.sin(t*Math.PI*1.6)+.1*t)});}
     let i=0,v=pad[0];(function stap(){for(let k=0;k<(shot?99:2)&&i<pad.length;k++,i++){veeg(v,pad[i],m?72:96);v=pad[i];}if(i<pad.length)requestAnimationFrame(stap);})();}
   const start=()=>{maakMist();setTimeout(intro,shot?0:900);};
   img.complete&&img.naturalWidth?start():img.addEventListener('load',start);
