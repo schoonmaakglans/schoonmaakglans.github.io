@@ -36,37 +36,27 @@ const inh=$('.inhoud ol'),tekst=$('.tekst');
 if(inh&&tekst){const hs=$$('h2',tekst);hs.forEach((h,i)=>{h.id=h.id||'d'+i;inh.insertAdjacentHTML('beforeend',`<li><a href="#${h.id}">${h.textContent.replace(/[:?].*$/,'')}</a></li>`);});
   const ls=$$('a',inh);const sp=()=>{let n=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<160)n=i;});ls.forEach((a,i)=>a.classList.toggle('nu',i===n));};addEventListener('scroll',sp,{passive:true});sp();}
 
-// HOME 1: beslagen glas dat je schoonveegt
+// HOME 1: beslagen spiegel; een wisser veegt hem in één haal schoon
 const hero=$('.hero');
-if(hero){const cv=$('canvas',hero),cx=cv.getContext('2d'),img=$('.scherp',hero),veg=$('.veger',hero),tip=$('.tip',hero);
-  const mist=document.createElement('canvas'),mx=mist.getContext('2d');let W,H,D,klaar=false,laatst=null,geveegd=0;
+if(hero){const cv=$('canvas',hero),cx=cv.getContext('2d'),img=$('.scherp',hero),ws=$('.wisser',hero),tip=$('.tip',hero),tt=tip&&$('span',tip);let W,H,D,klaar=false,x0=0;
   const cover=(c,w,h,px)=>{const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;c.drawImage(img,(w-iw)*px,(h-ih)/2,iw,ih);};
-  function maakMist(){D=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;
-    for(const c of [cv,mist]){c.width=W*D;c.height=H*D;}
-    mx.setTransform(D,0,0,D,0,0);mx.filter='blur(16px)';cover(mx,W,H,.7);mx.filter='none';
-    mx.fillStyle='rgba(238,240,239,.64)';mx.fillRect(0,0,W,H);
-    const g=mx.createLinearGradient(0,0,W*.6,0);g.addColorStop(0,'rgba(243,241,238,.6)');g.addColorStop(1,'rgba(243,241,238,0)');mx.fillStyle=g;mx.fillRect(0,0,W,H);
+  function maakMist(){D=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*D;cv.height=H*D;
+    cx.setTransform(D,0,0,D,0,0);cx.globalCompositeOperation='source-over';cx.filter='blur(16px)';cover(cx,W,H,.7);cx.filter='none';
+    cx.fillStyle='rgba(238,240,239,.66)';cx.fillRect(0,0,W,H);
     let n=Math.round(W*H/900);while(n--){const x=Math.random()*W,y=Math.random()*H,r=Math.random()<.92?Math.random()*1.6+.4:Math.random()*4+2;
-      mx.fillStyle='rgba(120,128,130,.18)';mx.beginPath();mx.ellipse(x,y+r*.25,r,r*1.1,0,0,7);mx.fill();
-      mx.fillStyle='rgba(255,255,255,.75)';mx.beginPath();mx.arc(x-r*.3,y-r*.35,r*.45,0,7);mx.fill();}
-    cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(mist,0,0);klaar=true;}
-  function veeg(a,b,r){cx.setTransform(D,0,0,D,0,0);cx.globalCompositeOperation='destination-out';cx.globalAlpha=1;
-    const st=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(r*.25)));
-    for(let i=0;i<=st;i++){const x=a.x+(b.x-a.x)*i/st,y=a.y+(b.y-a.y)*i/st,g=cx.createRadialGradient(x,y,r*.35,x,y,r);
-      g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();}}
-  (function tik(){if(klaar&&!rust){cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=.006;cx.drawImage(mist,0,0);cx.globalAlpha=1;}requestAnimationFrame(tik);})();
-  const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  hero.addEventListener('pointermove',e=>{const p=pos(e);veg.style.transform=`translate(${p.x}px,${p.y}px)`;if(!klaar)return;
-    if(e.target.closest('a,button'))return laatst=null;veeg(laatst||p,p,e.pointerType==='touch'?60:58);laatst=p;if(++geveegd>25)tip.classList.add('weg');});
-  hero.addEventListener('pointerleave',()=>laatst=null);
-  let tl=null;hero.addEventListener('touchstart',e=>{const t=e.touches[0];tl=pos(t);},{passive:true});
-  hero.addEventListener('touchmove',e=>{if(!klaar)return;const t=e.touches[0],p=pos(t);if(tl)veeg(tl,p,64);tl=p;if(++geveegd>25)tip.classList.add('weg');},{passive:true});
-  hero.addEventListener('touchend',()=>tl=null,{passive:true});hero.addEventListener('pointerup',()=>laatst=null);
-  function intro(){const pad=[],w=W,h=H,m=w<900;for(let t=0;t<=1;t+=.02){pad.push(m?{x:w*(.5+.5*Math.sin(t*Math.PI*3.2-1.4)),y:h*(.12+.72*t)}:{x:w*(.5+.42*t),y:h*(.28+.2*Math.sin(t*Math.PI*1.6)+.1*t)});}
-    let i=0,v=pad[0];(function stap(){for(let k=0;k<(shot?99:2)&&i<pad.length;k++,i++){veeg(v,pad[i],m?72:96);v=pad[i];}if(i<pad.length)requestAnimationFrame(stap);})();}
-  const start=()=>{maakMist();setTimeout(intro,shot?0:900);};
+      cx.fillStyle='rgba(120,128,130,.18)';cx.beginPath();cx.ellipse(x,y+r*.25,r,r*1.1,0,0,7);cx.fill();
+      cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-r*.3,y-r*.35,r*.45,0,7);cx.fill();}
+    if(x0>0)veeg(x0);klaar=true;}
+  /* alles links van de wisser is schoon, met een zachte natte rand */
+  function veeg(x){cx.setTransform(D,0,0,D,0,0);cx.globalCompositeOperation='destination-out';const g=cx.createLinearGradient(x-40,0,x,0);
+    g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle='#000';cx.fillRect(0,0,Math.max(0,x-40),H);cx.fillStyle=g;cx.fillRect(Math.max(0,x-40),0,40,H);cx.globalCompositeOperation='source-over';}
+  function haal(){const T=rust||shot?1:1900,t0=performance.now();if(ws)ws.classList.add('aan');
+    (function stap(n){const p=Math.min(1,(n-t0)/T),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=-30+e*(W+90);x0=x;veeg(x);
+      if(ws)ws.style.transform='translate3d('+x.toFixed(1)+'px,0,0) rotate(3deg)';
+      if(p<1)requestAnimationFrame(stap);else{cv.style.opacity=0;if(ws)ws.classList.remove('aan');if(tt){tt.textContent='Eén haal. Zo hoort het.';tip.classList.add('klaar');setTimeout(()=>tip.classList.add('weg'),2600);}}})(t0);}
+  const start=()=>{maakMist();setTimeout(haal,shot?0:1800);};
   img.complete&&img.naturalWidth?start():img.addEventListener('load',start);
-  let rt;addEventListener('resize',()=>{if(Math.abs(hero.clientWidth-W)<2)return;clearTimeout(rt);rt=setTimeout(maakMist,200);});}
+  let rt;addEventListener('resize',()=>{if(Math.abs(hero.clientWidth-W)<2||cv.style.opacity==='0')return;clearTimeout(rt);rt=setTimeout(maakMist,200);});}
 
 // HOME 2: plons in het woord "glans", dan open naar de kamer
 const zs=$('#zoom');

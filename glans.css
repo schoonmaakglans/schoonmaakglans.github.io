@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 .klein{font-size:13px;color:var(--mute);margin-top:18px}
 
 /* schemaband */
-.band{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr minmax(0,600px);min-height:420px}
+.band{background:#E3EEEC;color:var(--ink);display:grid;grid-template-columns:1fr minmax(0,600px);min-height:420px}
 .band .in{padding:clamp(56px,6.6vw,96px) var(--m);align-self:center}
 .band h2{font:700 clamp(34px,3.9vw,56px)/1 var(--d);letter-spacing:-.04em;margin:0 0 36px}
 .band .foto{background:center/cover}
@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .inschrijf input[type=email]{flex:1 1 260px;height:58px;border-radius:999px;border:1px solid var(--line);padding:0 26px;font:400 16px var(--f);color:var(--ink);background:#fff}
 .inschrijf input::placeholder{color:var(--mute)}
 .inschrijf .hp{position:absolute;left:-9999px}
-.band .klein{color:#BFB3B8}
+.band .klein{color:var(--mute)}
 .gelukt{display:none;font:600 20px/1.4 var(--f)}
 form.klaar .inschrijf-velden{display:none}form.klaar+.gelukt,form.klaar .gelukt{display:block}
 
