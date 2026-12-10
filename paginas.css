@@ -165,7 +165,7 @@
 .week span{color:var(--mute)}.week em{font-style:normal;font-weight:600;font-size:16px}
 
 @media (max-width:1100px){
-  .alay{grid-template-columns:minmax(0,1fr);gap:0}.inhoud{display:none}
+  .alay{grid-template-columns:1fr;gap:0}.inhoud{display:none}
   .uitgelicht{grid-template-columns:1fr 1fr}
   .werkt{grid-template-columns:1fr 1fr}
 }
