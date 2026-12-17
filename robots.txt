@@ -5,3 +5,4 @@ Disallow: /product.html
 Disallow: /wat-mag-waarop-3f9a.pdf
 
 Sitemap: https://schoonmaakglans.github.io/sitemap.xml
+Sitemap: https://schoonmaakglans.github.io/sitemap.txt

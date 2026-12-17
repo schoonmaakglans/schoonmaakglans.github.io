@@ -125,3 +125,4 @@ form.klaar .inschrijf-velden{display:none}form.klaar+.gelukt,form.klaar .gelukt{
   .voet .w>div:last-of-type{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:where(img){height:auto}
