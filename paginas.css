@@ -564,3 +564,5 @@
 .toolblok:hover{transform:translateY(-2px)}
 .toolblok,a.toolblok{text-decoration:none}
 @media (max-width:640px){.toolblok{flex-direction:column;align-items:flex-start}}
+
+@media (max-width:900px){.makkelijk{grid-template-columns:minmax(0,1fr)}.makkelijk .btn{white-space:normal;line-height:1.25;text-align:center}}
